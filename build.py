@@ -169,6 +169,7 @@ def build():
     urls = [("" if h == "index.html" else h) for _, h in NAV] + [f"blog/{s}.html" for _, s, *_ in posts]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls) + "</urlset>")
+    (OUT / "CNAME").write_text("ravipatales.com\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     print(f"Built {len(urls)} pages into {OUT}")
 
