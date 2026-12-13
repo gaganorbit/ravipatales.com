@@ -63,7 +63,7 @@ def page(path, title, desc, body, root=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{root}assets/style.css">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Ravi Patel","url":"{SITE}/","jobTitle":"Tech Entrepreneur","sameAs":["{LINKEDIN}"]}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Ravi Patel","url":"{SITE}/","jobTitle":"Entrepreneur","sameAs":["{LINKEDIN}"]}}</script>
 <script src="{root}assets/site.js" defer></script>
 </head>
 <body>
@@ -132,14 +132,14 @@ def build():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "assets", OUT / "assets")
     posts = load_posts()
-    portrait = (f'<img class="portrait" src="assets/{PHOTO}" alt="Portrait of Ravi Patel" width="960" height="960">'
-                if (ROOT / "assets" / PHOTO).exists() else "")
-
-    page("index.html", "Ravi Patel | Tech Entrepreneur",
-         "Ravi Patel is a tech entrepreneur building scalable businesses in space technology, healthcare technology and software.",
-         f'''<div class="opening"><h1>I build companies, from healthcare software to <span>satellites.</span></h1>
-<div class="under">{portrait}<p>Tech entrepreneur and technology strategist, with more than twelve years across healthcare and technology. Director at four companies in India, the United States and Canada.</p>
-<a class="link" href="about.html">About me</a></div></div>'''
+    companies = "".join(f'<li><a href="ventures.html"><strong>{e(n)}</strong><span>{e(f)}</span></a></li>' for n, r, s, p, f, d in VENTURES)
+    page("index.html", "Ravi Patel | Entrepreneur",
+         "Ravi Patel is an entrepreneur building companies in space technology, healthcare and software.",
+         f'''<div class="hero"><div class="hero-text"><h1>Ravi Patel<span>Entrepreneur</span></h1>
+<p>I build and run companies in space technology, healthcare and software, across India, the United States and Canada.</p>
+<div class="actions"><a class="button" href="ventures.html">View my ventures</a><a class="link" href="about.html">About me</a></div></div>
+<figure><img src="assets/hero.jpg" alt="Portrait of Ravi Patel" width="640" height="853"></figure></div>
+<ul class="companies" aria-label="Companies">{companies}</ul>'''
          + section("Ventures", ventures()) + section("Writing", post_list(posts[:3])))
 
     page("about.html", "About | Ravi Patel", "Ravi Patel’s background, experience and education.",
