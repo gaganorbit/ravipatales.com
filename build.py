@@ -56,6 +56,7 @@ def page(path, title, desc, body, root=""):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{SITE}/assets/{PHOTO}">
 <meta name="theme-color" content="#062a33">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,14 +132,14 @@ def build():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "assets", OUT / "assets")
     posts = load_posts()
-    portrait = (f'<img class="portrait" src="assets/{PHOTO}" alt="Portrait of Ravi Patel">'
+    portrait = (f'<img class="portrait" src="assets/{PHOTO}" alt="Portrait of Ravi Patel" width="960" height="960">'
                 if (ROOT / "assets" / PHOTO).exists() else "")
 
     page("index.html", "Ravi Patel | Tech Entrepreneur",
          "Ravi Patel is a tech entrepreneur building scalable businesses in space technology, healthcare technology and software.",
          f'''<div class="opening"><h1>I build companies, from healthcare software to <span>satellites.</span></h1>
-<div class="under"><p>Tech entrepreneur and technology strategist, with more than twelve years across healthcare and technology. Director at four companies in India, the United States and Canada.</p>
-<a class="link" href="about.html">About me</a></div>{portrait}</div>'''
+<div class="under">{portrait}<p>Tech entrepreneur and technology strategist, with more than twelve years across healthcare and technology. Director at four companies in India, the United States and Canada.</p>
+<a class="link" href="about.html">About me</a></div></div>'''
          + section("Ventures", ventures()) + section("Writing", post_list(posts[:3])))
 
     page("about.html", "About | Ravi Patel", "Ravi Patel’s background, experience and education.",
