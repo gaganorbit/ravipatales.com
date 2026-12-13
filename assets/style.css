@@ -78,3 +78,6 @@ footer>div{font-size:13px;color:var(--mute);padding-block:20px}footer a{color:va
   }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.upd{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));z-index:4;translate:-50% 0;display:flex;align-items:center;gap:20px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.upd button{font:600 15px/1 inherit;font-family:inherit;border:0;border-radius:999px;padding:11px 20px;background:#fff;color:var(--ink);cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.upd{animation:upd .35s ease-out}@keyframes upd{from{opacity:0;translate:-50% 16px}}}

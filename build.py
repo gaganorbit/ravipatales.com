@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds ravipatales.com into ./public. Usage: python3 build.py (no dependencies)."""
-import datetime, html, pathlib, re, shutil
+import datetime, hashlib, html, json, pathlib, re, shutil
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "public"
@@ -43,6 +43,16 @@ NAV = [("Home", "index.html"), ("About", "about.html"), ("Ventures", "ventures.h
 
 e = html.escape
 
+def fingerprint():
+    """Changes whenever anything that makes up the site changes; open tabs use it to offer a Refresh."""
+    digest = hashlib.sha256()
+    for f in sorted([ROOT / "build.py", *(ROOT / "assets").iterdir(), *(ROOT / "posts").glob("*.md")]):
+        if f.is_file() and not f.name.startswith((".", "_")):
+            digest.update(f.name.encode() + f.read_bytes())
+    return digest.hexdigest()[:10]
+
+VERSION = fingerprint()
+
 def page(path, title, desc, body, root=""):
     links = "".join(
         f'<a href="{root}{h}"{" aria-current=page" if h == path else ""}>{n}</a>' for n, h in NAV[1:])
@@ -62,7 +72,9 @@ def page(path, title, desc, body, root=""):
 <meta property="og:image" content="{SITE}/assets/{PHOTO}">
 <meta name="theme-color" content="#fbfbfd">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{root}assets/style.css">
+<meta name="site-version" content="{VERSION}" data-src="{root}version.json">
+<link rel="stylesheet" href="{root}assets/style.css?v={VERSION}">
+<script src="{root}assets/site.js?v={VERSION}" defer></script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Ravi Patel","url":"{SITE}/","jobTitle":"Entrepreneur","sameAs":["{LINKEDIN}"]}}</script>
 </head>
 <body>
@@ -177,6 +189,7 @@ def build():
     urls = [("" if h == "index.html" else h) for _, h in NAV] + [f"blog/{s}.html" for _, s, *_ in posts]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls) + "</urlset>")
+    (OUT / "version.json").write_text(json.dumps({"v": VERSION}) + "\n")
     (OUT / "CNAME").write_text("ravipatales.com\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     print(f"Built {len(urls)} pages into {OUT}")
