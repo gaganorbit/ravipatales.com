@@ -25,10 +25,10 @@ LINES = {
     "Scalifyr Global Ventures": "New companies, built to last.",
     "Space IT": "Software for logistics and food.",
 }
-LOGOS = {  # logo file in assets/logos/ (None = no logo supplied yet, the name is set in type instead)
-    "Gagan Orbit": ("gagan-orbit.svg", "g"),
+LOGOS = {  # logo file in assets/logos/ (None = no logo supplied yet)
+    "Gagan Orbit": ("gagan-orbit.png", "g"),
     "Zenexa": ("zenexa.svg", "z"),
-    "Scalifyr Global Ventures": (None, ""),
+    "Scalifyr Global Ventures": ("scalifyr.png", "c"),
     "Space IT": ("space-it.svg", "s"),
 }
 
