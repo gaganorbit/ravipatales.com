@@ -26,13 +26,17 @@ nav a{opacity:.72}nav a:hover,nav a[aria-current]{opacity:1;text-decoration:none
 .statement span{color:var(--mute)}
 
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px}
-.tile{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:540px;padding:64px 28px 32px;border-radius:28px;color:#fff}
-.t0{background:#04141f}.t1{background:#06686b}.t2{background:#10406f}.t3{background:var(--soft);color:var(--ink)}
-.kicker{font-size:15px;font-weight:600;opacity:.72}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:540px;padding:56px 28px 32px;border-radius:28px}
+.tile{background:var(--soft);color:var(--ink)}
+.kicker{font-size:15px;font-weight:600;color:var(--mute)}
 .tile h3{font-size:clamp(34px,4.4vw,56px);line-height:1.08;letter-spacing:-.035em;margin:8px 0 12px}
 .line{font-size:clamp(19px,2vw,24px);line-height:1.35}
 .more{margin-top:20px}.tile .more a{color:inherit;font-weight:500}
 .place{margin-top:auto;font-size:14px;opacity:.72}
+.mark{height:88px;display:grid;place-items:center;margin-bottom:28px}
+.logo{display:block;width:auto;max-width:100%}
+.logo.g{height:76px}.logo.z{height:52px}.logo.s{height:44px}
+.wm{font-size:36px;font-weight:700;letter-spacing:-.04em;color:var(--ink)}
 
 .intro{text-align:center;padding:clamp(72px,14vh,152px) var(--pad) clamp(40px,7vh,72px)}
 .intro h1{font-size:clamp(52px,9vw,104px);line-height:1.02;letter-spacing:-.045em}

@@ -25,6 +25,23 @@ LINES = {
     "Scalifyr Global Ventures": "New companies, built to last.",
     "Space IT": "Software for logistics and food.",
 }
+LOGOS = {  # logo file in assets/logos/ (None = no logo supplied yet, the name is set in type instead)
+    "Gagan Orbit": ("gagan-orbit.svg", "g"),
+    "Zenexa": ("zenexa.svg", "z"),
+    "Scalifyr Global Ventures": (None, ""),
+    "Space IT": ("space-it.svg", "s"),
+}
+
+def logo(n, root=""):
+    f, k = LOGOS[n]
+    if f:
+        return f'<img class="logo {k}" src="{root}assets/logos/{f}" alt="{e(n)} logo">'
+    return ""
+
+def mark(n):
+    html_ = logo(n)
+    return f'<div class="mark">{html_}</div>' if html_ else ""
+
 EARLIER = [
     ("Assistant Store Manager", "Leon’s Furniture", "2020 – 2022"),
     ("Sales Associate", "Leon’s Furniture", "2019 – 2020"),
@@ -91,14 +108,14 @@ def page(path, title, desc, body, root=""):
 
 def ventures(root=""):
     return '<div class="tiles">' + "".join(
-        f'<article class="tile t{i}"><p class="kicker">{e(f)}</p><h3>{e(n)}</h3><p class="line">{e(LINES[n])}</p>'
+        f'<article class="tile t{i}">{mark(n)}<p class="kicker">{e(f)}</p><h3>{e(n)}</h3><p class="line">{e(LINES[n])}</p>'
         f'<p class="more"><a href="{root}ventures.html#v{i}">Learn more<span class="sr"> about {e(n)}</span> ›</a></p>'
         f'<p class="place">{e(p)} · since {e(s[-4:])}</p></article>'
         for i, (n, r, s, p, f, d) in enumerate(VENTURES)) + "</div>"
 
 def chapters():
     return "".join(
-        f'<section class="chapter reveal" id="v{i}"><p class="kicker">{e(f)}</p><h2>{e(n)}</h2><p class="line">{e(LINES[n])}</p>'
+        f'<section class="chapter reveal" id="v{i}">{mark(n)}<p class="kicker">{e(f)}</p><h2>{e(n)}</h2><p class="line">{e(LINES[n])}</p>'
         f'<p class="body">{e(d)}</p><dl><div><dt>Role</dt><dd>{e(r)}</dd></div><div><dt>Based in</dt><dd>{e(p)}</dd></div><div><dt>Since</dt><dd>{e(s)}</dd></div></dl></section>'
         for i, (n, r, s, p, f, d) in enumerate(VENTURES))
 
