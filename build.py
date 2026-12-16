@@ -25,6 +25,13 @@ LINES = {
     "Scalifyr Global Ventures": "New companies, built to last.",
     "Space IT": "Software for logistics and food.",
 }
+SITES = {  # each company's own website
+    "Gagan Orbit": "gaganorbit.com",
+    "Zenexa": "zenexainfotech.com",
+    "Scalifyr Global Ventures": "scalifyrgroup.com",
+    "Space IT": "spaceit.ca",
+}
+
 LOGOS = {  # logo file in assets/logos/ (None = no logo supplied yet)
     "Gagan Orbit": ("gagan-orbit.png", "g"),
     "Zenexa": ("zenexa.svg", "z"),
@@ -172,6 +179,7 @@ def venture_cards(root=""):
     return '<div class="cards">' + "".join(
         f'''<article class="card" id="v{i}"><div class="logobox">{logo(n, root)}</div>
 <p class="tag">{e(f)}</p><h3>{e(n)}</h3><p>{e(d)}</p>
+<p class="visit"><a href="https://{SITES[n]}" target="_blank" rel="noopener">Visit {SITES[n]} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></p>
 <dl><div><dt>Role</dt><dd>{e(r)}</dd></div><div><dt>Based in</dt><dd>{e(p)}</dd></div><div><dt>Since</dt><dd>{e(s)}</dd></div></dl></article>'''
         for i, (n, r, s, p, f, d) in enumerate(VENTURES)) + "</div>"
 
