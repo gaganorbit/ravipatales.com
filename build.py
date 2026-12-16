@@ -254,8 +254,8 @@ def build():
          "Ravi Patel is an entrepreneur building companies in space technology, healthcare and software.",
          f'''<section class="hero"><div class="w hgrid"><div class="htext">
 <p class="role">Entrepreneur</p>
-<h1>Learning by building across space, healthcare and technology.</h1>
-<p class="lead">My journey began in 2011, when I moved to Canada as a young man. I worked for small businesses while I was still a student, then built a career in the corporate world after I graduated. In 2018 I started my own company, and I have been building ventures ever since. I am still learning, and I try to do the work properly.</p>
+<h1>Learning and building across space, healthcare and technology.</h1>
+<p class="lead">It began in 2011, when I moved to Canada as a young man. I worked for small businesses while I was still a student, then built a career in the corporate world after I graduated. In 2018 I started a company, and I have kept building since. There is a great deal I still don’t know, so I keep learning, and I try to do the work properly.</p>
 <div class="actions"><a class="btn" href="ventures.html">Explore my companies</a><a class="btn ghost" href="about.html">About me</a></div></div>
 <figure class="portrait"><img src="assets/hero.jpg" alt="Portrait of Ravi Patel" width="640" height="853">
 <figcaption><strong>Ravi Patel</strong><span>Director &amp; Founder, Gagan Orbit</span></figcaption></figure></div>
