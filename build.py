@@ -245,7 +245,12 @@ def page(path, title, desc, body, root=""):
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(doc, encoding="utf-8")
 
-STORY = """<p>The journey began before 2007, in India, while I was a young student and had one big ambition in my vision. Canada came in 2011. Small businesses taught the basics, and the corporate world taught discipline. In 2018 came a first company, and every venture since has taught something new. The work is ever growing, and so is the learning. The thought evolves, and the aim behind it is the same: to build a society that innovates for the betterment of Earth.</p>"""
+STORY = """<ol class="stages">
+<li><span class="when">Before 2007</span><span class="where">India</span><p>The journey began while I was a young student and had one big ambition in my vision.</p></li>
+<li><span class="when">2011</span><span class="where">Canada</span><p>Small businesses taught the basics, and the corporate world taught discipline.</p></li>
+<li><span class="when">2018</span><span class="where">Ventures</span><p>A first company came, and every venture since has taught something new.</p></li>
+</ol>
+<blockquote class="aim"><p>The work is ever growing, and so is the learning. The thought evolves, and the aim behind it is the same: to build a society that innovates for the betterment of Earth.</p></blockquote>"""
 
 def build():
     shutil.rmtree(OUT, ignore_errors=True)
@@ -263,7 +268,7 @@ def build():
 <figure class="portrait"><img src="assets/hero.jpg" alt="Portrait of Ravi Patel" width="640" height="853">
 <figcaption><strong>Ravi Patel</strong><span>Director &amp; Founder, Gagan Orbit</span></figcaption></figure></div>
 <div class="w">{facts()}</div></section>'''
-         + f'''<section class="sec light story"><div class="w"><h2>The Journey</h2><div class="storytext">{STORY}<p><a class="more" href="about.html">Read the full story <span aria-hidden="true">→</span></a></p></div></div></section>'''
+         + f'''<section class="sec light story"><div class="w"><h2>The Journey</h2>{STORY}<p class="readmore"><a class="more" href="about.html">Read the full story <span aria-hidden="true">→</span></a></p></div></section>'''
          + section("Ventures", venture_cards(), "pale", "Four businesses across three countries, each built around a real operational problem.")
          + section("What I believe", values(), "dark")
          + section("Milestones", timeline(), "light", "From computer engineering to founding companies in India, the United States and Canada.")
