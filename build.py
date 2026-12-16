@@ -53,7 +53,7 @@ EDUCATION = [
     ("Bachelor’s Degree, Computer Engineering", "Gujarat Technological University", "2009 – 2011"),
 ]
 CERTS = [("LinkedIn Sales Navigator: Essentials", "LinkedIn", "2026"), ("Leadership", "Conestoga College", "2014")]
-NAV = [("Home", "index.html"), ("About", "about.html"), ("Ventures", "ventures.html"), ("Blog", "blog.html"), ("Contact", "contact.html")]
+NAV = [("Home", "/"), ("About", "/about/"), ("Ventures", "/ventures/"), ("Blog", "/blog/"), ("Contact", "/contact/")]
 
 e = html.escape
 
@@ -66,59 +66,6 @@ def fingerprint():
     return digest.hexdigest()[:10]
 
 VERSION = fingerprint()
-
-def page(path, title, desc, body, root=""):
-    links = "".join(
-        f'<a href="{root}{h}"{" aria-current=page" if h == path else ""}>{n}</a>' for n, h in NAV[1:])
-    url = f"{SITE}/{'' if path == 'index.html' else path}"
-    doc = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{url}">
-<meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="{SITE}/assets/{PHOTO}">
-<meta name="theme-color" content="#fbfbfd">
-<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
-<meta name="site-version" content="{VERSION}" data-src="{root}version.json">
-<link rel="stylesheet" href="{root}assets/style.css?v={VERSION}">
-<script src="{root}assets/site.js?v={VERSION}" defer></script>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Ravi Patel","url":"{SITE}/","jobTitle":"Entrepreneur","sameAs":["{LINKEDIN}"]}}</script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div><a class="brand" href="{root}index.html">Ravi Patel</a><nav aria-label="Main">{links}</nav></div></header>
-<main id="main">{body}</main>
-<footer><div><span>© {datetime.date.today().year} Ravi Patel</span><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></div></footer>
-</body>
-</html>
-"""
-    target = OUT / path
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(doc, encoding="utf-8")
-
-def ventures(root=""):
-    return '<div class="tiles">' + "".join(
-        f'<article class="tile t{i}">{mark(n)}<p class="kicker">{e(f)}</p><h3>{e(n)}</h3><p class="line">{e(LINES[n])}</p>'
-        f'<p class="more"><a href="{root}ventures.html#v{i}">Learn more<span class="sr"> about {e(n)}</span> ›</a></p>'
-        f'<p class="place">{e(p)} · since {e(s[-4:])}</p></article>'
-        for i, (n, r, s, p, f, d) in enumerate(VENTURES)) + "</div>"
-
-def chapters():
-    return "".join(
-        f'<section class="chapter reveal" id="v{i}">{mark(n)}<p class="kicker">{e(f)}</p><h2>{e(n)}</h2><p class="line">{e(LINES[n])}</p>'
-        f'<p class="body">{e(d)}</p><dl><div><dt>Role</dt><dd>{e(r)}</dd></div><div><dt>Based in</dt><dd>{e(p)}</dd></div><div><dt>Since</dt><dd>{e(s)}</dd></div></dl></section>'
-        for i, (n, r, s, p, f, d) in enumerate(VENTURES))
-
-def rows(items):
-    return '<ul class="rows">' + "".join(
-        f'<li><time>{e(c)}</time><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a, b, c in items) + "</ul>"
 
 def inline(t):
     t = e(t)
@@ -147,7 +94,7 @@ def load_posts():
         posts.append((datetime.date.fromisoformat(m[1]), m[2], first.lstrip("# ").strip(), rest))
     return posts
 
-def logo(n, root=""):
+def logo(n, root="/"):
     f, k = LOGOS[n]
     return f'<img class="logo {k}" src="{root}assets/logos/{f}" alt="{e(n)} logo">'
 
@@ -167,15 +114,15 @@ VALUES = [
 ]
 FACTS = [("12+", "years across healthcare and technology"), ("4", "companies founded or co-founded"), ("3", "countries: India, the United States, Canada"), ("2018", "year the first company was founded")]
 
-def post_list(posts, root=""):
+def post_list(posts, root="/"):
     if not posts:
         return (f'<div class="soon"><h3>The first article is on its way.</h3>'
                 f'<p>Until then, my latest thinking is on <a href="{LINKEDIN}">LinkedIn</a>.</p></div>')
     return '<ul class="rows">' + "".join(
-        f'<li><time>{d:%d %b %Y}</time><strong><a href="{root}blog/{s}.html">{e(t)}</a></strong></li>'
+        f'<li><time>{d:%d %b %Y}</time><strong><a href="/blog/{s}/">{e(t)}</a></strong></li>'
         for d, s, t, _ in posts) + "</ul>"
 
-def venture_cards(root=""):
+def venture_cards(root="/"):
     return '<div class="cards">' + "".join(
         f'''<article class="card" id="v{i}"><div class="logobox">{logo(n, root)}</div>
 <p class="tag">{e(f)}</p><h3>{e(n)}</h3><p>{e(d)}</p>
@@ -204,14 +151,14 @@ def section(title, inner, tone="", lead="", cls=""):
 def head(title, lead):
     return f'<div class="pagehead"><div class="w"><h1>{e(title)}</h1><p>{e(lead)}</p></div></div>'
 
-def cta(root=""):
+def cta(root="/"):
     return (f'<section class="cta"><div class="w"><h2>Let’s talk.</h2><p>For partnerships, speaking invitations and media enquiries.</p>'
-            f'<a class="btn" href="{root}contact.html">Get in touch</a></div></section>')
+            f'<a class="btn" href="/contact/">Get in touch</a></div></section>')
 
-def page(path, title, desc, body, root=""):
-    links = "".join(f'<a href="{root}{h}"{" aria-current=page" if h == path else ""}>{n}</a>' for n, h in NAV[1:])
-    url = f"{SITE}/{'' if path == 'index.html' else path}"
-    ventures_links = "".join(f'<li><a href="{root}ventures.html#v{i}">{e(v[0])}</a></li>' for i, v in enumerate(VENTURES))
+def page(path, title, desc, body, root="/"):
+    links = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{n}</a>' for n, h in NAV[1:])
+    url = SITE + path
+    ventures_links = "".join(f'<li><a href="/ventures/#v{i}">{e(v[0])}</a></li>' for i, v in enumerate(VENTURES))
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -226,6 +173,7 @@ def page(path, title, desc, body, root=""):
 <meta property="og:type" content="website">
 <meta property="og:image" content="{SITE}/assets/{PHOTO}">
 <meta name="theme-color" content="#06202b">
+<script>if(/\/index\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/index\.html$/,"")+location.search+location.hash)</script>
 <meta name="site-version" content="{VERSION}" data-src="{root}version.json">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -237,19 +185,19 @@ def page(path, title, desc, body, root=""):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="w bar"><a class="brand" href="{root}index.html"><span class="mono">RP</span>Ravi Patel</a>
-<nav aria-label="Main">{links}<a class="navbtn" href="{root}contact.html">Let’s talk</a></nav></div></header>
+<header class="top"><div class="w bar"><a class="brand" href="/"><span class="mono">RP</span>Ravi Patel</a>
+<nav aria-label="Main">{links}<a class="navbtn" href="/contact/">Let’s talk</a></nav></div></header>
 <main id="main">{body}</main>
 <footer><div class="w"><div class="fcols">
 <div><p class="fbrand">Ravi Patel</p><p>Entrepreneur building companies in space technology, healthcare and software.</p></div>
-<div><h4>Explore</h4><ul>{"".join(f'<li><a href="{root}{h}">{n}</a></li>' for n, h in NAV)}</ul></div>
+<div><h4>Explore</h4><ul>{"".join(f'<li><a href="{h}">{n}</a></li>' for n, h in NAV)}</ul></div>
 <div><h4>Companies</h4><ul>{ventures_links}</ul></div>
-<div><h4>Connect</h4><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="{root}contact.html">Contact</a></li></ul></div></div>
+<div><h4>Connect</h4><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="/contact/">Contact</a></li></ul></div></div>
 <p class="legal">© {datetime.date.today().year} Ravi Patel. All rights reserved.</p></div></footer>
 </body>
 </html>
 """
-    target = OUT / path
+    target = OUT / (path.lstrip("/") if path.endswith(".html") else path.strip("/") + "/index.html" if path != "/" else "index.html")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(doc, encoding="utf-8")
 
@@ -265,24 +213,24 @@ def build():
     shutil.copytree(ROOT / "assets", OUT / "assets")
     posts = load_posts()
 
-    page("index.html", "Ravi Patel | Entrepreneur",
+    page("/", "Ravi Patel | Entrepreneur",
          "Ravi Patel is an entrepreneur building companies in space technology, healthcare and software.",
          f'''<section class="hero"><div class="w hgrid"><div class="htext">
 <p class="role">Entrepreneur</p>
 <h1>Learning and building across <span class="k1">Space</span>, <span class="k2">Healthcare</span> and <span class="k3">Technology</span>.</h1>
 
 <p class="lead">Founder and director of four companies in India, the United States and Canada.</p>
-<div class="actions"><a class="btn" href="ventures.html">Explore my companies</a><a class="btn ghost" href="about.html">About me</a></div></div>
+<div class="actions"><a class="btn" href="/ventures/">Explore my companies</a><a class="btn ghost" href="/about/">About me</a></div></div>
 <figure class="portrait"><img src="assets/hero.jpg" alt="Portrait of Ravi Patel" width="640" height="853">
 <figcaption><strong>Ravi Patel</strong><span>Director &amp; Founder, Gagan Orbit</span></figcaption></figure></div>
 <div class="w">{facts()}</div></section>'''
-         + f'''<section class="sec light story"><div class="w"><h2>The Journey</h2>{STORY}<p class="readmore"><a class="more" href="about.html">Read the full story <span aria-hidden="true">→</span></a></p></div></section>'''
+         + f'''<section class="sec light story"><div class="w"><h2>The Journey</h2>{STORY}<p class="readmore"><a class="more" href="/about/">Read the full story <span aria-hidden="true">→</span></a></p></div></section>'''
          + section("Ventures", venture_cards(), "pale", "Four businesses across three countries, each built around a real operational problem.")
          + section("What I believe", values(), "dark")
          + section("Milestones", timeline(), "light", "From computer engineering to founding companies in India, the United States and Canada.")
          + section("Writing", post_list(posts[:3]), "pale") + cta())
 
-    page("about.html", "About | Ravi Patel", "Ravi Patel’s background, experience and education.",
+    page("/about/", "About | Ravi Patel", "Ravi Patel’s background, experience and education.",
          head("About", "Entrepreneur and technology strategist.")
          + section("Profile", '''<div class="prose"><p>I specialize in building and scaling technology-driven businesses. I’ve led initiatives across healthcare, digital platforms and emerging technologies, turning complex challenges into scalable, user-centric solutions.</p>
 <p>I combine strategic vision with hands-on execution to drive sustainable growth across products, teams and operations. My interests are technology, AI, startups, digital transformation, product innovation, scalable operations and leadership.</p></div>''', "light")
@@ -291,26 +239,29 @@ def build():
          + section("Earlier experience", rows(EARLIER), "pale")
          + section("Education and certifications", rows(EDUCATION + [(a, b, c) for a, b, c in CERTS]), "light") + cta())
 
-    page("ventures.html", "Ventures | Ravi Patel", "Companies Ravi Patel has founded or co-founded.",
+    page("/ventures/", "Ventures | Ravi Patel", "Companies Ravi Patel has founded or co-founded.",
          head("Ventures", "Four companies in space technology, healthcare, venture building and software.")
          + section("Founded and led", venture_cards(), "light") + cta())
 
-    page("blog.html", "Blog | Ravi Patel", "Articles by Ravi Patel on technology, startups and space.",
+    page("/blog/", "Blog | Ravi Patel", "Articles by Ravi Patel on technology, startups and space.",
          head("Writing", "On technology, entrepreneurship and building companies.") + section("Articles", post_list(posts), "light") + cta())
     for d, s, t, body in posts:
-        page(f"blog/{s}.html", f"{t} | Ravi Patel", body.strip().split("\n")[0][:155],
-             f'<article class="w article"><time>{d:%d %B %Y}</time><h1>{e(t)}</h1><div class="prose">{markdown(body)}</div></article>' + cta("../"), root="../")
+        page(f"/blog/{s}/", f"{t} | Ravi Patel", body.strip().split("\n")[0][:155],
+             f'<article class="w article"><time>{d:%d %B %Y}</time><h1>{e(t)}</h1><div class="prose">{markdown(body)}</div></article>' + cta())
 
     mail = f'<p><a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></p>' if EMAIL else ""
-    page("contact.html", "Contact | Ravi Patel", "Contact Ravi Patel for partnerships, speaking and media enquiries.",
+    page("/contact/", "Contact | Ravi Patel", "Contact Ravi Patel for partnerships, speaking and media enquiries.",
          head("Contact", "Partnerships, speaking invitations, media enquiries and collaboration.")
          + section("Reach me", f'''<div class="card contact"><h3>The best way to reach me is LinkedIn.</h3><p>I read every message and reply to the ones that fit.</p><a class="btn" href="{LINKEDIN}">Message me on LinkedIn</a>{mail}</div>''', "light"))
 
-    page("404.html", "Page not found | Ravi Patel", "Page not found.",
-         head("Page not found", "The page you’re looking for has moved or doesn’t exist."), root="/")
-    urls = [("" if h == "index.html" else h) for _, h in NAV] + [f"blog/{s}.html" for _, s, *_ in posts]
+    page("/404.html", "Page not found | Ravi Patel", "Page not found.",
+         head("Page not found", "The page you’re looking for has moved or doesn’t exist."))
+    urls = [h for _, h in NAV] + [f"/blog/{s}/" for _, s, *_ in posts]
+    for old, new in [("about.html", "/about/"), ("ventures.html", "/ventures/"), ("blog.html", "/blog/"), ("contact.html", "/contact/")] + [(f"blog/{s}.html", f"/blog/{s}/") for _, s, *_ in posts]:
+        (OUT / old).parent.mkdir(parents=True, exist_ok=True)
+        (OUT / old).write_text(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{new}"><meta http-equiv="refresh" content="0;url={new}"><script>location.replace("{new}")</script></head><body><p>This page has moved to <a href="{new}">{SITE}{new}</a>.</p></body></html>''')
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        + "".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls) + "</urlset>")
+        + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>")
     (OUT / "version.json").write_text(json.dumps({"v": VERSION}) + "\n")
     (OUT / "CNAME").write_text("ravipatales.com\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
