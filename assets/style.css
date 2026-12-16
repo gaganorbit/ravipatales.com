@@ -64,16 +64,23 @@ p{text-wrap:pretty}ul,ol{list-style:none}
 .card{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--teal);padding:clamp(28px,3.4vw,44px);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .card:nth-child(2){border-top-color:var(--green)}.card:nth-child(3){border-top-color:var(--gold)}.card:nth-child(4){border-top-color:var(--navy)}
 .card:hover{transform:translateY(-4px);box-shadow:0 22px 44px -28px rgba(6,32,43,.5)}
-.logobox{height:84px;display:flex;align-items:center;margin-bottom:28px}
+.logobox{height:84px;display:flex;align-items:center;margin-bottom:24px}
 .logo{display:block;width:auto;max-width:100%}.logo.g{height:76px}.logo.z{height:46px}.logo.c{height:84px}.logo.s{height:42px}
 .tag{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
 .card h3{font-size:34px;margin:8px 0 14px}
 .card p:not(.tag){color:var(--mute)}
 .card .visit{margin-top:20px}
+/* one shared set of rows across a pair of cards, so logos, titles, text, links and facts line up exactly */
+@supports (grid-template-rows:subgrid){
+  .cards{row-gap:0}
+  .card{display:grid;grid-template-rows:subgrid;grid-row:span 6;margin-bottom:24px}
+  .card dl{align-self:start;margin-top:0!important}
+  .card .visit{align-self:start;margin-bottom:28px}
+}
 .visit a{font-weight:600;font-size:15px;color:var(--teal);text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
 .visit a:hover{color:var(--navy)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.card dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;margin-top:auto;padding-top:28px;border-top:1px solid var(--line)}
+.card dl{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1.3fr) minmax(0,.9fr);gap:16px;margin-top:auto;padding-top:28px;border-top:1px solid var(--line)}
 .card .visit+dl{margin-top:28px}
 .card dt{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}.card dd{font-weight:600;font-size:14.5px}
 
