@@ -245,6 +245,8 @@ def page(path, title, desc, body, root=""):
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(doc, encoding="utf-8")
 
+STORY = """<p>The journey began before 2007, in India, while I was a young student and had one big ambition in my vision. Canada came in 2011. Small businesses taught the basics, and the corporate world taught discipline. In 2018 came a first company, and every venture since has taught something new. The work is ever growing, and so is the learning. The thought evolves, and the aim behind it is the same: to build a society that innovates for the betterment of Earth.</p>"""
+
 def build():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "assets", OUT / "assets")
@@ -255,14 +257,16 @@ def build():
          f'''<section class="hero"><div class="w hgrid"><div class="htext">
 <p class="role">Entrepreneur</p>
 <h1>Learning and building across space, healthcare and technology.</h1>
-<p class="lead">The journey began before 2007, in India, while I was a young student and had one big ambition in my vision. Canada came in 2011. Small businesses taught the basics, and the corporate world taught discipline. In 2018 came a first company, and every venture since has taught something new. The work is ever growing, and so is the learning. The thought evolves, and the aim behind it is the same: to build a society that innovates for the betterment of Earth.</p>
+
+<p class="lead">Founder and director of four companies in India, the United States and Canada.</p>
 <div class="actions"><a class="btn" href="ventures.html">Explore my companies</a><a class="btn ghost" href="about.html">About me</a></div></div>
 <figure class="portrait"><img src="assets/hero.jpg" alt="Portrait of Ravi Patel" width="640" height="853">
 <figcaption><strong>Ravi Patel</strong><span>Director &amp; Founder, Gagan Orbit</span></figcaption></figure></div>
 <div class="w">{facts()}</div></section>'''
-         + section("The companies", venture_cards(), "light", "Four businesses across three countries, each built around a real operational problem.")
+         + f'''<section class="sec light story"><div class="w"><h2>The journey so far</h2><div class="storytext">{STORY}<p><a class="more" href="about.html">Read the full story <span aria-hidden="true">→</span></a></p></div></div></section>'''
+         + section("The companies", venture_cards(), "pale", "Four businesses across three countries, each built around a real operational problem.")
          + section("What I believe", values(), "dark")
-         + section("The journey", timeline(), "light", "From computer engineering to founding companies in India, the United States and Canada.")
+         + section("Milestones", timeline(), "light", "From computer engineering to founding companies in India, the United States and Canada.")
          + section("Writing", post_list(posts[:3]), "pale") + cta())
 
     page("about.html", "About | Ravi Patel", "Ravi Patel’s background, experience and education.",
@@ -270,7 +274,7 @@ def build():
          + section("Profile", '''<div class="prose"><p>I specialize in building and scaling technology-driven businesses. I’ve led initiatives across healthcare, digital platforms and emerging technologies, turning complex challenges into scalable, user-centric solutions.</p>
 <p>I combine strategic vision with hands-on execution to drive sustainable growth across products, teams and operations. My interests are technology, AI, startups, digital transformation, product innovation, scalable operations and leadership.</p></div>''', "light")
          + section("What I believe", values(), "dark")
-         + section("The journey", timeline(), "light")
+         + section("Milestones", timeline(), "light")
          + section("Earlier experience", rows(EARLIER), "pale")
          + section("Education and certifications", rows(EDUCATION + [(a, b, c) for a, b, c in CERTS]), "light") + cta())
 
