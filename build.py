@@ -255,7 +255,7 @@ def build():
          f'''<section class="hero"><div class="w hgrid"><div class="htext">
 <p class="role">Entrepreneur</p>
 <h1>Learning and building across space, healthcare and technology.</h1>
-<p class="lead">It began in 2011, when I moved to Canada as a young man. Small businesses came first, while still a student, and a career in the corporate world followed after graduation. In 2018 came the first company, and the building has gone on since. The learning goes on too, with each passing year, and the aim stays simple: to work hard at things that do some good for everyone, everywhere.</p>
+<p class="lead">It began in 2011, when I came to Canada as a young man. Small businesses taught the basics. The corporate world taught discipline. In 2018 a first company followed, and every venture since has taught something new. The work is unfinished, and so is the learning. The aim stays the same: to build things that do some good for everyone, everywhere.</p>
 <div class="actions"><a class="btn" href="ventures.html">Explore my companies</a><a class="btn ghost" href="about.html">About me</a></div></div>
 <figure class="portrait"><img src="assets/hero.jpg" alt="Portrait of Ravi Patel" width="640" height="853">
 <figcaption><strong>Ravi Patel</strong><span>Director &amp; Founder, Gagan Orbit</span></figcaption></figure></div>
