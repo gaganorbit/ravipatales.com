@@ -264,7 +264,7 @@ def build():
 <figcaption><strong>Ravi Patel</strong><span>Director &amp; Founder, Gagan Orbit</span></figcaption></figure></div>
 <div class="w">{facts()}</div></section>'''
          + f'''<section class="sec light story"><div class="w"><h2>The Journey</h2><div class="storytext">{STORY}<p><a class="more" href="about.html">Read the full story <span aria-hidden="true">→</span></a></p></div></div></section>'''
-         + section("The companies", venture_cards(), "pale", "Four businesses across three countries, each built around a real operational problem.")
+         + section("Ventures", venture_cards(), "pale", "Four businesses across three countries, each built around a real operational problem.")
          + section("What I believe", values(), "dark")
          + section("Milestones", timeline(), "light", "From computer engineering to founding companies in India, the United States and Canada.")
          + section("Writing", post_list(posts[:3]), "pale") + cta())
@@ -279,7 +279,7 @@ def build():
          + section("Education and certifications", rows(EDUCATION + [(a, b, c) for a, b, c in CERTS]), "light") + cta())
 
     page("ventures.html", "Ventures | Ravi Patel", "Companies Ravi Patel has founded or co-founded.",
-         head("Companies", "Four companies in space technology, healthcare, venture building and software.")
+         head("Ventures", "Four companies in space technology, healthcare, venture building and software.")
          + section("Founded and led", venture_cards(), "light") + cta())
 
     page("blog.html", "Blog | Ravi Patel", "Articles by Ravi Patel on technology, startups and space.",
