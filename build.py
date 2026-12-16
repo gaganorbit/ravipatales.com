@@ -253,15 +253,15 @@ def build():
     page("index.html", "Ravi Patel | Entrepreneur",
          "Ravi Patel is an entrepreneur building companies in space technology, healthcare and software.",
          f'''<section class="hero"><div class="w hgrid"><div class="htext">
-<p class="role">Entrepreneur · Founder · Director</p>
-<h1>Building companies across space, healthcare and software.</h1>
-<p class="lead">I start and lead technology businesses that are built on clear thinking, disciplined engineering and long-term value.</p>
+<p class="role">Entrepreneur</p>
+<h1>Learning by building across space, healthcare and technology.</h1>
+<p class="lead">My journey began in 2011, when I moved to Canada to study at Conestoga College. I worked for small businesses while I was still in college, then built my career in the corporate sector after graduating, from IT support at Economical Insurance and Descartes to leading a sales team at Leon’s. In 2018 I started Space IT, and I have since co-founded Zenexa and Scalifyr and founded Gagan Orbit. I am still learning, and I try to do the work properly.</p>
 <div class="actions"><a class="btn" href="ventures.html">Explore my companies</a><a class="btn ghost" href="about.html">About me</a></div></div>
 <figure class="portrait"><img src="assets/hero.jpg" alt="Portrait of Ravi Patel" width="640" height="853">
 <figcaption><strong>Ravi Patel</strong><span>Director &amp; Founder, Gagan Orbit</span></figcaption></figure></div>
 <div class="w">{facts()}</div></section>'''
          + section("The companies", venture_cards(), "light", "Four businesses across three countries, each built around a real operational problem.")
-         + section("How I build", values(), "dark")
+         + section("What I believe", values(), "dark")
          + section("The journey", timeline(), "light", "From computer engineering to founding companies in India, the United States and Canada.")
          + section("Writing", post_list(posts[:3]), "pale") + cta())
 
@@ -269,7 +269,7 @@ def build():
          head("About", "Entrepreneur and technology strategist.")
          + section("Profile", '''<div class="prose"><p>I specialize in building and scaling technology-driven businesses. I’ve led initiatives across healthcare, digital platforms and emerging technologies, turning complex challenges into scalable, user-centric solutions.</p>
 <p>I combine strategic vision with hands-on execution to drive sustainable growth across products, teams and operations. My interests are technology, AI, startups, digital transformation, product innovation, scalable operations and leadership.</p></div>''', "light")
-         + section("How I build", values(), "dark")
+         + section("What I believe", values(), "dark")
          + section("The journey", timeline(), "light")
          + section("Earlier experience", rows(EARLIER), "pale")
          + section("Education and certifications", rows(EDUCATION + [(a, b, c) for a, b, c in CERTS]), "light") + cta())
