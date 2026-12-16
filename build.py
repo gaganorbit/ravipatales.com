@@ -263,7 +263,7 @@ def build():
 <figure class="portrait"><img src="assets/hero.jpg" alt="Portrait of Ravi Patel" width="640" height="853">
 <figcaption><strong>Ravi Patel</strong><span>Director &amp; Founder, Gagan Orbit</span></figcaption></figure></div>
 <div class="w">{facts()}</div></section>'''
-         + f'''<section class="sec light story"><div class="w"><h2>The journey so far</h2><div class="storytext">{STORY}<p><a class="more" href="about.html">Read the full story <span aria-hidden="true">→</span></a></p></div></div></section>'''
+         + f'''<section class="sec light story"><div class="w"><h2>The Journey</h2><div class="storytext">{STORY}<p><a class="more" href="about.html">Read the full story <span aria-hidden="true">→</span></a></p></div></div></section>'''
          + section("The companies", venture_cards(), "pale", "Four businesses across three countries, each built around a real operational problem.")
          + section("What I believe", values(), "dark")
          + section("Milestones", timeline(), "light", "From computer engineering to founding companies in India, the United States and Canada.")
