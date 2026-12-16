@@ -27,7 +27,7 @@ p{text-wrap:pretty}ul,ol{list-style:none}
 /* hero */
 .hero{background:var(--navy);color:#fff}
 .hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:center;min-height:min(780px,calc(100vh - 69px));min-height:min(780px,calc(100svh - 69px));padding-top:clamp(28px,5vh,64px);padding-bottom:clamp(28px,5vh,64px)}
-.hero h1 .k1{color:#4fd8d2}.hero h1 .k2{color:#5fd39a}.hero h1 .k3{color:#78a9ff}
+.hero h1 .k1{color:#5db8b4}.hero h1 .k2{color:#79bf93}.hero h1 .k3{color:#d4ad55}
 .role{color:var(--gold);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:clamp(12px,2.5vh,24px)}
 .hero h1{font-size:clamp(34px,min(5.4vw,9vh),72px);font-weight:500;letter-spacing:-.025em}
 .hero .lead{margin-top:clamp(16px,3vh,28px);max-width:44ch;font-family:var(--serif);font-size:clamp(19px,1.7vw,22px);line-height:1.5;color:#d3e2e6}
