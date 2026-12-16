@@ -32,16 +32,6 @@ LOGOS = {  # logo file in assets/logos/ (None = no logo supplied yet)
     "Space IT": ("space-it.svg", "s"),
 }
 
-def logo(n, root=""):
-    f, k = LOGOS[n]
-    if f:
-        return f'<img class="logo {k}" src="{root}assets/logos/{f}" alt="{e(n)} logo">'
-    return ""
-
-def mark(n):
-    html_ = logo(n)
-    return f'<div class="mark">{html_}</div>' if html_ else ""
-
 EARLIER = [
     ("Assistant Store Manager", "Leon’s Furniture", "2020 – 2022"),
     ("Sales Associate", "Leon’s Furniture", "2019 – 2020"),
@@ -150,56 +140,154 @@ def load_posts():
         posts.append((datetime.date.fromisoformat(m[1]), m[2], first.lstrip("# ").strip(), rest))
     return posts
 
+def logo(n, root=""):
+    f, k = LOGOS[n]
+    return f'<img class="logo {k}" src="{root}assets/logos/{f}" alt="{e(n)} logo">'
+
+TIMELINE = [  # (year, title, place, text)
+    ("2026", "Founded Gagan Orbit", "Ahmedabad, India", "Satellite manufacturing and space technology, built on disciplined engineering and regulatory integrity."),
+    ("2025", "Co-founded Zenexa and Scalifyr", "Houston · Gandhinagar", "Healthcare technology and a venture-building group, started within months of each other."),
+    ("2018", "Founded Space IT", "Waterloo, Canada", "Web applications for logistics and food businesses, and the start of a career as a founder."),
+    ("2018", "Graduate Certificate, IT Network Security", "Conestoga College", "Security, networks and infrastructure, alongside work in IT operations."),
+    ("2012", "Diploma, Business Administration", "Conestoga College", "Management, marketing and accounting, with hands-on ERP and CRM work."),
+    ("2009", "Computer Engineering", "Gujarat Technological University", "Where the engineering foundation began."),
+]
+VALUES = [
+    ("Clarity", "Know exactly what the business is for, and say it plainly."),
+    ("Adaptability", "Change the plan quickly when the facts change."),
+    ("Execution", "Strategy only counts once it ships, on time and to standard."),
+    ("Value creation", "Judge every decision by the lasting value it creates."),
+]
+FACTS = [("12+", "years across healthcare and technology"), ("4", "companies founded or co-founded"), ("3", "countries: India, the United States, Canada"), ("2018", "year the first company was founded")]
+
 def post_list(posts, root=""):
     if not posts:
-        return f'<p class="note">Nothing published here yet. My current thinking is on <a href="{LINKEDIN}">LinkedIn</a>.</p>'
+        return (f'<div class="soon"><h3>The first article is on its way.</h3>'
+                f'<p>Until then, my latest thinking is on <a href="{LINKEDIN}">LinkedIn</a>.</p></div>')
     return '<ul class="rows">' + "".join(
         f'<li><time>{d:%d %b %Y}</time><strong><a href="{root}blog/{s}.html">{e(t)}</a></strong></li>'
         for d, s, t, _ in posts) + "</ul>"
 
-def section(title, inner):
-    return f'<section class="band reveal"><h2>{e(title)}</h2>{inner}</section>'
+def venture_cards(root=""):
+    return '<div class="cards">' + "".join(
+        f'''<article class="card" id="v{i}"><div class="logobox">{logo(n, root)}</div>
+<p class="tag">{e(f)}</p><h3>{e(n)}</h3><p>{e(d)}</p>
+<dl><div><dt>Role</dt><dd>{e(r)}</dd></div><div><dt>Based in</dt><dd>{e(p)}</dd></div><div><dt>Since</dt><dd>{e(s)}</dd></div></dl></article>'''
+        for i, (n, r, s, p, f, d) in enumerate(VENTURES)) + "</div>"
+
+def timeline():
+    return '<ol class="timeline">' + "".join(
+        f'<li><time>{y}</time><div><h3>{e(t)}</h3><p class="where">{e(w)}</p><p>{e(x)}</p></div></li>' for y, t, w, x in TIMELINE) + "</ol>"
+
+def values():
+    return '<ul class="values">' + "".join(f"<li><h3>{e(t)}</h3><p>{e(x)}</p></li>" for t, x in VALUES) + "</ul>"
+
+def facts():
+    return '<dl class="facts">' + "".join(f"<div><dd>{e(n)}</dd><dt>{e(t)}</dt></div>" for n, t in FACTS) + "</dl>"
+
+def rows(items):
+    return '<ul class="rows">' + "".join(
+        f'<li><time>{e(c)}</time><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a, b, c in items) + "</ul>"
+
+def section(title, inner, tone="", lead="", cls=""):
+    lead = f'<p class="lead">{e(lead)}</p>' if lead else ""
+    return f'<section class="sec {tone} {cls}"><div class="w"><h2>{e(title)}</h2>{lead}{inner}</div></section>'
 
 def head(title, lead):
-    return f'<div class="intro"><h1>{e(title)}</h1><p>{e(lead)}</p></div>'
+    return f'<div class="pagehead"><div class="w"><h1>{e(title)}</h1><p>{e(lead)}</p></div></div>'
 
-def closing(root=""):
-    return f'<section class="closing reveal"><h2>Let’s talk.</h2><p>Partnerships, speaking and media.</p><a class="pill" href="{root}contact.html">Get in touch</a></section>'
+def cta(root=""):
+    return (f'<section class="cta"><div class="w"><h2>Let’s talk.</h2><p>For partnerships, speaking invitations and media enquiries.</p>'
+            f'<a class="btn" href="{root}contact.html">Get in touch</a></div></section>')
+
+def page(path, title, desc, body, root=""):
+    links = "".join(f'<a href="{root}{h}"{" aria-current=page" if h == path else ""}>{n}</a>' for n, h in NAV[1:])
+    url = f"{SITE}/{'' if path == 'index.html' else path}"
+    ventures_links = "".join(f'<li><a href="{root}ventures.html#v{i}">{e(v[0])}</a></li>' for i, v in enumerate(VENTURES))
+    doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{SITE}/assets/{PHOTO}">
+<meta name="theme-color" content="#06202b">
+<meta name="site-version" content="{VERSION}" data-src="{root}version.json">
+<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="{root}assets/style.css?v={VERSION}">
+<script src="{root}assets/site.js?v={VERSION}" defer></script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Ravi Patel","url":"{SITE}/","jobTitle":"Entrepreneur","sameAs":["{LINKEDIN}"]}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w bar"><a class="brand" href="{root}index.html"><span class="mono">RP</span>Ravi Patel</a>
+<nav aria-label="Main">{links}<a class="navbtn" href="{root}contact.html">Let’s talk</a></nav></div></header>
+<main id="main">{body}</main>
+<footer><div class="w"><div class="fcols">
+<div><p class="fbrand">Ravi Patel</p><p>Entrepreneur building companies in space technology, healthcare and software.</p></div>
+<div><h4>Explore</h4><ul>{"".join(f'<li><a href="{root}{h}">{n}</a></li>' for n, h in NAV)}</ul></div>
+<div><h4>Companies</h4><ul>{ventures_links}</ul></div>
+<div><h4>Connect</h4><ul><li><a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></li><li><a href="{root}contact.html">Contact</a></li></ul></div></div>
+<p class="legal">© {datetime.date.today().year} Ravi Patel. All rights reserved.</p></div></footer>
+</body>
+</html>
+"""
+    target = OUT / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(doc, encoding="utf-8")
 
 def build():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "assets", OUT / "assets")
     posts = load_posts()
+
     page("index.html", "Ravi Patel | Entrepreneur",
          "Ravi Patel is an entrepreneur building companies in space technology, healthcare and software.",
-         '''<div class="hero"><h1>Ravi Patel.</h1><p class="role">Entrepreneur.</p>
-<figure><img src="assets/hero.jpg" alt="Portrait of Ravi Patel" width="640" height="853"></figure></div>
-<p class="statement reveal">I build companies where the work is hard and the details matter. <span>Satellites in India. Healthcare operations from Houston. Software from Waterloo.</span></p>'''
-         + f'<div class="reveal">{ventures()}</div>'
-         + (section("Writing", post_list(posts[:3])) if posts else "") + closing())
+         f'''<section class="hero"><div class="w hgrid"><div class="htext">
+<p class="role">Entrepreneur · Founder · Director</p>
+<h1>Building companies across space, healthcare and software.</h1>
+<p class="lead">I start and lead technology businesses that are built on clear thinking, disciplined engineering and long-term value.</p>
+<div class="actions"><a class="btn" href="ventures.html">Explore my companies</a><a class="btn ghost" href="about.html">About me</a></div></div>
+<figure class="portrait"><img src="assets/hero.jpg" alt="Portrait of Ravi Patel" width="640" height="853">
+<figcaption><strong>Ravi Patel</strong><span>Director &amp; Founder, Gagan Orbit</span></figcaption></figure></div>
+<div class="w">{facts()}</div></section>'''
+         + section("The companies", venture_cards(), "light", "Four businesses across three countries, each built around a real operational problem.")
+         + section("How I build", values(), "dark")
+         + section("The journey", timeline(), "light", "From computer engineering to founding companies in India, the United States and Canada.")
+         + section("Writing", post_list(posts[:3]), "pale") + cta())
 
     page("about.html", "About | Ravi Patel", "Ravi Patel’s background, experience and education.",
-         head("About.", "Entrepreneur and technology strategist.")
-         + '''<p class="statement reveal">Great businesses are built through clarity and strong execution. <span>I have spent more than twelve years across healthcare and technology putting that into practice.</span></p>
-<div class="prose reveal"><p>I build and scale technology-driven businesses, turning complex challenges into scalable, user-centric solutions across healthcare, digital platforms and emerging technologies.</p>
-<p>I pair strategic vision with hands-on execution, to grow products, teams and operations sustainably.</p></div>'''
-         + section("Today", rows([(n, r, f"Since {s[-4:]}") for n, r, s, *_ in VENTURES]))
-         + section("Before", rows(EARLIER)) + section("Education", rows(EDUCATION))
-         + section("Certifications", rows(CERTS)) + closing())
+         head("About", "Entrepreneur and technology strategist.")
+         + section("Profile", '''<div class="prose"><p>I specialize in building and scaling technology-driven businesses. I’ve led initiatives across healthcare, digital platforms and emerging technologies, turning complex challenges into scalable, user-centric solutions.</p>
+<p>I combine strategic vision with hands-on execution to drive sustainable growth across products, teams and operations. My interests are technology, AI, startups, digital transformation, product innovation, scalable operations and leadership.</p></div>''', "light")
+         + section("How I build", values(), "dark")
+         + section("The journey", timeline(), "light")
+         + section("Earlier experience", rows(EARLIER), "pale")
+         + section("Education and certifications", rows(EDUCATION + [(a, b, c) for a, b, c in CERTS]), "light") + cta())
 
     page("ventures.html", "Ventures | Ravi Patel", "Companies Ravi Patel has founded or co-founded.",
-         head("Ventures.", "Four companies. One standard of work.") + chapters() + closing())
+         head("Companies", "Four companies in space technology, healthcare, venture building and software.")
+         + section("Founded and led", venture_cards(), "light") + cta())
 
     page("blog.html", "Blog | Ravi Patel", "Articles by Ravi Patel on technology, startups and space.",
-         head("Writing.", "On technology, entrepreneurship and building companies.") + f'<section class="band">{post_list(posts)}</section>')
+         head("Writing", "On technology, entrepreneurship and building companies.") + section("Articles", post_list(posts), "light") + cta())
     for d, s, t, body in posts:
         page(f"blog/{s}.html", f"{t} | Ravi Patel", body.strip().split("\n")[0][:155],
-             f'<article class="article"><time>{d:%d %B %Y}</time><h1>{e(t)}</h1><div class="prose">{markdown(body)}</div></article>', root="../")
+             f'<article class="w article"><time>{d:%d %B %Y}</time><h1>{e(t)}</h1><div class="prose">{markdown(body)}</div></article>' + cta("../"), root="../")
 
-    mail = f'<p><a class="link" href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></p>' if EMAIL else ""
+    mail = f'<p><a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></p>' if EMAIL else ""
     page("contact.html", "Contact | Ravi Patel", "Contact Ravi Patel for partnerships, speaking and media enquiries.",
-         head("Let’s talk.", "Partnerships, speaking invitations, media and collaboration.")
-         + f'<div class="reach"><a class="pill" href="{LINKEDIN}">Message me on LinkedIn</a>{mail}</div>')
+         head("Contact", "Partnerships, speaking invitations, media enquiries and collaboration.")
+         + section("Reach me", f'''<div class="card contact"><h3>The best way to reach me is LinkedIn.</h3><p>I read every message and reply to the ones that fit.</p><a class="btn" href="{LINKEDIN}">Message me on LinkedIn</a>{mail}</div>''', "light"))
 
     page("404.html", "Page not found | Ravi Patel", "Page not found.",
          head("Page not found", "The page you’re looking for has moved or doesn’t exist."), root="/")
