@@ -261,7 +261,7 @@ def build():
          "Ravi Patel is an entrepreneur building companies in space technology, healthcare and software.",
          f'''<section class="hero"><div class="w hgrid"><div class="htext">
 <p class="role">Entrepreneur</p>
-<h1>Learning and building across space, healthcare and technology.</h1>
+<h1>Learning and building across <span class="k1">Space</span>, <span class="k2">Healthcare</span> and <span class="k3">Technology</span>.</h1>
 
 <p class="lead">Founder and director of four companies in India, the United States and Canada.</p>
 <div class="actions"><a class="btn" href="ventures.html">Explore my companies</a><a class="btn ghost" href="about.html">About me</a></div></div>
